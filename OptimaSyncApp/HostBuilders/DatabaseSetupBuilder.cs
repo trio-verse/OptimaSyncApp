@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using OptimaSyncApp.Core.Extensions.OrganizationGuard;
 using OptimaSyncApp.Core.Services;
-using OptimaSyncApp.Entityframework.Authentication;
 using OptimaSyncApp.Entityframework.DbContextFactory;
 using OptimaSyncApp.Entityframework.Services;
+using OptimaSyncApp.Helpers.OrganizationGuard;
 using OptimaSyncApp.Services;
 
 namespace OptimaSyncApp.HostBuilders
@@ -14,6 +15,8 @@ namespace OptimaSyncApp.HostBuilders
         {
             services.AddDbContext<AppDbContext>(o => o.UseSqlServer(configurationManager.GetConnectionString("default")));
             services.AddScoped<IOtpService, OtpService>();
+            services.AddScoped<ICurrentOrganizationService, CurrentOrganizationService>();
+            services.AddScoped<IOrganizationDataService, OrganizationDataService>();
             return services;
         }
     }

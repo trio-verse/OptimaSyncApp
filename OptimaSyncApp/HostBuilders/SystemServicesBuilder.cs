@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using OptimaSyncApp.Entityframework.Authentication;
+using OptimaSyncApp.Core.Models.Authentication;
 using OptimaSyncApp.Entityframework.DbContextFactory;
 using OptimaSyncApp.Services;
 
