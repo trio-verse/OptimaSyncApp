@@ -1,20 +1,14 @@
-
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using OptimaSyncApp.Entityframework.Authentication;
 using OptimaSyncApp.Entityframework.DbContextFactory;
 using OptimaSyncApp.HostBuilders;
-using OptimaSyncApp.Services;
 using Scalar.AspNetCore;
-using System.Text;
+using System.Threading.Tasks;
 
 namespace OptimaSyncApp
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllers();
@@ -23,6 +17,16 @@ namespace OptimaSyncApp
             builder.Services.AddCustomJwtAuth(builder.Configuration);
             builder.Services.AddSystemServices();
             builder.Services.AddAuthorization();
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddAuthorizationBuilder()
+         .AddPolicy("AccountOnly", policy =>
+             policy.RequireAuthenticatedUser()
+                   .RequireClaim("token_type", "account"))
+         .AddPolicy("OrgContext", policy =>
+             policy.RequireAuthenticatedUser()
+                   .RequireClaim("token_type", "org")
+                   .RequireClaim("org_id"));
+
             var app = builder.Build();
             using (var scope = app.Services.CreateScope())
             {
@@ -41,6 +45,7 @@ namespace OptimaSyncApp
                     logger.LogError(ex, "حدث خطأ أثناء عمل Migration لقاعدة البيانات.");
                 }
             }
+           
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
