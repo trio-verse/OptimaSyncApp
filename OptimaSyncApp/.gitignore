@@ -11,8 +11,8 @@
 bin/
 obj/
 out/
-obj/Debug/net8.0/Uniceps.app.AssemblyInfo.cs
-obj/Debug/net8.0/Uniceps.app.AssemblyInfoInputs.cache
+obj/Debug/*
+obj/Debug/*
 ## ASP.NET Scaffolding
 ScaffoldingReadMe.txt
 
