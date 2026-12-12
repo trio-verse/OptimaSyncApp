@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
+using OptimaSyncApp.Core.Models.Authentication;
 using OptimaSyncApp.Core.Services;
 using OptimaSyncApp.Dtos.Authentication;
-using OptimaSyncApp.Entityframework.Authentication;
 using OptimaSyncApp.Entityframework.Services;
 using OptimaSyncApp.Services;
 

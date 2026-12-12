@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace OptimaSyncApp.Entityframework.Authentication
+namespace OptimaSyncApp.Core.Models.Authentication
 {
     public class OptimaUser: IdentityUser
     {
