@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OptimaSyncApp.Core.Extensions.OrganizationGuard;
+using OptimaSyncApp.Core.Models;
 using OptimaSyncApp.Core.Services;
 using OptimaSyncApp.Entityframework.DbContextFactory;
 using OptimaSyncApp.Entityframework.Services;
@@ -17,6 +18,9 @@ namespace OptimaSyncApp.HostBuilders
             services.AddScoped<IOtpService, OtpService>();
             services.AddScoped<ICurrentOrganizationService, CurrentOrganizationService>();
             services.AddScoped<IOrganizationDataService, OrganizationDataService>();
+            services.AddScoped<IReferenceDataService<City>, CityDataService>();
+            services.AddScoped<IReferenceDataService<Industry>, IndustryDataService>();
+            services.AddScoped<IClientDataService, ClientDataService>();
             return services;
         }
     }

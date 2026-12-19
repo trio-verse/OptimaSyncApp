@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using DocumentFormat.OpenXml.Drawing.Charts;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using OptimaSyncApp.Core.Extensions.OrganizationGuard;
 using OptimaSyncApp.Core.Models;
 using OptimaSyncApp.Core.Models.Authentication;
+using OptimaSyncApp.Core.Models.Sales;
 using System.Reflection;
+using System.Reflection.Emit;
 
 namespace OptimaSyncApp.Entityframework.DbContextFactory
 {
@@ -18,6 +21,9 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
         public DbSet<OtpEntry> OtpEntries => Set<OtpEntry>();
         public DbSet<Organization> Organizations => Set<Organization>();
         public DbSet<OrganizationMember> OrganizationMembers => Set<OrganizationMember>();
+        public DbSet<City> Cities => Set<City>();
+        public DbSet<Industry> Industries => Set<Industry>();
+        public DbSet<Client> Clients => Set<Client>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -44,6 +50,14 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
                     method.Invoke(null, [builder, this]);
                 }
             }
+            builder.Entity<Client>(nav =>
+            {
+                nav.OwnsMany(o => o.Links, ownedNavigationBuilder =>
+                {
+                    ownedNavigationBuilder.ToJson();
+                });
+            });
+
         }
 
         private static void ApplyTenantFilter<TEntity>(ModelBuilder builder, AppDbContext context)

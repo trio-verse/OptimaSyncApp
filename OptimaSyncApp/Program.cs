@@ -36,7 +36,7 @@ namespace OptimaSyncApp
                     var context = services.GetRequiredService<AppDbContext>();
                     if (context.Database.GetPendingMigrations().Any())
                     {
-                        context.Database.Migrate();
+                        context.Database.Migrate(); 
                     }
                 }
                 catch (Exception ex)

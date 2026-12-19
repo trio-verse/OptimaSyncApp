@@ -46,7 +46,7 @@ namespace OptimaSyncApp.Controllers
         public async Task<IActionResult> VerifyOtp([FromBody] VerifyOtpRequest dto, CancellationToken ct)
         {
             var email = dto.Email.Trim().ToLowerInvariant();
-            var isValid = await _otpService.VerifyAsync(email, dto.Otp, ct);
+            var isValid = await _otpService.VerifyAsync(email, dto.Otp, ct);  
 
             if (!isValid)
                 return Unauthorized(new { Message = "Invalid or expired OTP" });
@@ -58,7 +58,7 @@ namespace OptimaSyncApp.Controllers
                 {
                     Email = email,
                     UserName = email,
-                    EmailConfirmed = true,
+                    EmailConfirmed = true, 
                     CreatedAt = DateTime.UtcNow,
                     LastLoginAt = DateTime.UtcNow
                 };
