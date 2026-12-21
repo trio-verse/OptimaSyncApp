@@ -14,7 +14,7 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
         public AppDbContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-            optionsBuilder.UseSqlServer("");
+            optionsBuilder.UseSqlServer("data source=.\\sqlexpress;initial catalog=OptimaV2; integrated security=SSPI ; TrustServerCertificate=True;");
             return new AppDbContext(optionsBuilder.Options, new DesignTimeOrganizationService());
         }
     }

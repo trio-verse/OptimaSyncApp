@@ -33,14 +33,14 @@ namespace OptimaSyncApp.Entityframework.Services
 
         public async Task<Client> GetClientByIdAsync(Guid id, CancellationToken ct=default)
         {
-            Client? client = await _dbContext.Set<Client>().FirstOrDefaultAsync(x => x.Id == id);
+            Client? client = await _dbContext.Set<Client>().Include(x => x.Industry).FirstOrDefaultAsync(x => x.Id == id);
             if (client == null) throw new NotFoundException("Client is not exist");
             return client;
         }
 
         public async Task<IEnumerable<Client>> GetClientsAsync(CancellationToken ct=default)
         {
-            return await _dbContext.Set<Client>().ToListAsync(ct);
+            return await _dbContext.Set<Client>().Include(x=>x.Industry).ToListAsync(ct);
         }
 
         public async Task<Client> UpdateClientAsync(Client client, CancellationToken ct=default)

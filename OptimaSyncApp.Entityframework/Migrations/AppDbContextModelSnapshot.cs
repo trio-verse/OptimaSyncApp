@@ -414,6 +414,8 @@ namespace OptimaSyncApp.Entityframework.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IndustryId");
+
                     b.HasIndex("OrganizationId");
 
                     b.ToTable("Clients");
@@ -529,6 +531,12 @@ namespace OptimaSyncApp.Entityframework.Migrations
 
             modelBuilder.Entity("OptimaSyncApp.Core.Models.Sales.Client", b =>
                 {
+                    b.HasOne("OptimaSyncApp.Core.Models.Industry", "Industry")
+                        .WithMany()
+                        .HasForeignKey("IndustryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.OwnsMany("OptimaSyncApp.Core.Models.Sales.ClientLink", "Links", b1 =>
                         {
                             b1.Property<Guid>("ClientId")
@@ -557,6 +565,8 @@ namespace OptimaSyncApp.Entityframework.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("ClientId");
                         });
+
+                    b.Navigation("Industry");
 
                     b.Navigation("Links");
                 });

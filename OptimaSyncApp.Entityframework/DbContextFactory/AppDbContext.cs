@@ -34,6 +34,16 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
             builder.Entity<Organization>()
     .Property(o => o.Id)
     .ValueGeneratedNever();
+
+            // define relationship
+            builder.Entity<Client>()
+                .HasOne(x => x.Industry) // relation one
+                .WithMany() // relation Many
+                .HasForeignKey(x=>x.IndustryId) // relationship key
+                .OnDelete(DeleteBehavior.Restrict);
+
+
+
             // Apply Index For organizations memeber with user id and organization id
             builder.Entity<OrganizationMember>()
                 .HasIndex(x => new { x.OrganizationId, x.UserId })

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OptimaSyncApp.Core.Models.Sales;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
