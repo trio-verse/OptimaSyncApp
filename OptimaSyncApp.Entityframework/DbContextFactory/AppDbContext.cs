@@ -24,6 +24,7 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
         public DbSet<City> Cities => Set<City>();
         public DbSet<Industry> Industries => Set<Industry>();
         public DbSet<Client> Clients => Set<Client>();
+        public DbSet<ConnectionModel> Connections => Set<ConnectionModel>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

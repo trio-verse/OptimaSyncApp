@@ -23,4 +23,14 @@ namespace OptimaSyncApp.Core.Common
         LinkedIn,
         Other
     }
+    public enum ConnectionStages
+    {
+        Lead,
+        Connected,
+        MissingInfo,
+        Intrested,
+        NotIntrested,
+        Win,
+        Closed
+    }
 }

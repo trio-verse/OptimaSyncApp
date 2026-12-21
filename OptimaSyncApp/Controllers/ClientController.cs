@@ -72,7 +72,7 @@ namespace OptimaSyncApp.Controllers
         public async Task<IActionResult> GetClientById(Guid id, CancellationToken ct)
         {
             var client = await _clientDataService.GetClientByIdAsync(id, ct);
-            return Ok(client);
+            return Ok(new ClientResponse(client));
         }
 
 
