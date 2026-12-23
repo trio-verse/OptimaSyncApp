@@ -22,6 +22,7 @@ namespace OptimaSyncApp.HostBuilders
             services.AddScoped<IReferenceDataService<Industry>, IndustryDataService>();
             services.AddScoped<IClientDataService, ClientDataService>();
             services.AddScoped<IConnectionDataService, ConnectionDataService>();
+            services.AddScoped<IProductDataService, ProductDataService>();
             return services;
         }
     }

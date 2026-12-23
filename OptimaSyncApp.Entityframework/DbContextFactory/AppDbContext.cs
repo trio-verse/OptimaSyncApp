@@ -25,6 +25,7 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
         public DbSet<Industry> Industries => Set<Industry>();
         public DbSet<Client> Clients => Set<Client>();
         public DbSet<ConnectionModel> Connections => Set<ConnectionModel>();
+        public DbSet<ProductModel> Products => Set<ProductModel>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -41,8 +42,6 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
                 .WithMany() // relation Many
                 .HasForeignKey(x=>x.IndustryId) // relationship key
                 .OnDelete(DeleteBehavior.Restrict);
-
-
 
             // Apply Index For organizations memeber with user id and organization id
             builder.Entity<OrganizationMember>()
