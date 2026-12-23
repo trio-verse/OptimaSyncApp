@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using System.Reflection;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using OptimaSyncApp.Core.Extensions.OrganizationGuard;
 using OptimaSyncApp.Core.Models;
 using OptimaSyncApp.Core.Models.Authentication;
-using System.Reflection;
+using OptimaSyncApp.Core.Models.Marketing;
 
 namespace OptimaSyncApp.Entityframework.DbContextFactory
 {
@@ -19,6 +20,12 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
         public DbSet<Organization> Organizations => Set<Organization>();
         public DbSet<OrganizationMember> OrganizationMembers => Set<OrganizationMember>();
 
+
+        // Marketing
+        public DbSet<MarketingPlan> MarketingPlans => Set<MarketingPlan>();
+        public DbSet<Content> Contents => Set<Content>();
+
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -31,6 +38,20 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
             builder.Entity<OrganizationMember>()
                 .HasIndex(x => new { x.OrganizationId, x.UserId })
                 .IsUnique();
+
+            builder.Entity<MarketingPlan>(plan =>
+            {
+                plan.Property(x => x.Name).HasMaxLength(200).IsRequired();
+                plan.Property(x => x.Description).HasMaxLength(4000);
+                plan.Property(x => x.ExpectedBudget).HasPrecision(10, 2);
+            });
+
+            builder.Entity<Content>().HasOne(content => content.MarketingPlan)
+                .WithMany(plan => plan.Contents)
+                .HasForeignKey(content => content.MarketingPlanId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+            
             // get all entities that belongs to organization and apply the filter on it
             foreach (var entityType in builder.Model.GetEntityTypes())
             {

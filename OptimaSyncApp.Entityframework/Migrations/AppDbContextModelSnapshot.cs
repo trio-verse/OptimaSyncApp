@@ -226,6 +226,130 @@ namespace OptimaSyncApp.Entityframework.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("OptimaSyncApp.Core.Models.Marketing.Content", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("AssignedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<Guid>("ChannelId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CostConfirmedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CostConfirmedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("MarketingPlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("PublishedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PublishedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal?>("cost")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("script")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignedById");
+
+                    b.HasIndex("CostConfirmedById");
+
+                    b.HasIndex("MarketingPlanId");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.HasIndex("PublishedById");
+
+                    b.ToTable("Contents");
+                });
+
+            modelBuilder.Entity("OptimaSyncApp.Core.Models.Marketing.MarketingPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime?>("EndAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("EstimatedContentCount")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("ExpectedBudget")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("StartsAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TargetJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("MarketingPlans");
+                });
+
             modelBuilder.Entity("OptimaSyncApp.Core.Models.Organization", b =>
                 {
                     b.Property<Guid>("Id")
@@ -377,6 +501,35 @@ namespace OptimaSyncApp.Entityframework.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("OptimaSyncApp.Core.Models.Marketing.Content", b =>
+                {
+                    b.HasOne("OptimaSyncApp.Core.Models.Authentication.OptimaUser", "AssignedBy")
+                        .WithMany()
+                        .HasForeignKey("AssignedById");
+
+                    b.HasOne("OptimaSyncApp.Core.Models.Authentication.OptimaUser", "CostConfirmedBy")
+                        .WithMany()
+                        .HasForeignKey("CostConfirmedById");
+
+                    b.HasOne("OptimaSyncApp.Core.Models.Marketing.MarketingPlan", "MarketingPlan")
+                        .WithMany("Contents")
+                        .HasForeignKey("MarketingPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OptimaSyncApp.Core.Models.Authentication.OptimaUser", "PublishedBy")
+                        .WithMany()
+                        .HasForeignKey("PublishedById");
+
+                    b.Navigation("AssignedBy");
+
+                    b.Navigation("CostConfirmedBy");
+
+                    b.Navigation("MarketingPlan");
+
+                    b.Navigation("PublishedBy");
+                });
+
             modelBuilder.Entity("OptimaSyncApp.Core.Models.OrganizationMember", b =>
                 {
                     b.HasOne("OptimaSyncApp.Core.Models.Organization", "Organization")
@@ -394,6 +547,11 @@ namespace OptimaSyncApp.Entityframework.Migrations
                     b.Navigation("Organization");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("OptimaSyncApp.Core.Models.Marketing.MarketingPlan", b =>
+                {
+                    b.Navigation("Contents");
                 });
 #pragma warning restore 612, 618
         }
