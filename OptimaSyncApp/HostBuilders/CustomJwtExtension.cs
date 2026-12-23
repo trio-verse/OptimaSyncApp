@@ -75,6 +75,11 @@ namespace OptimaSyncApp.HostBuilders
                         {
                             context.Token = cookieToken;
                         }
+                        else if (context.Request.Cookies.TryGetValue("org_auth", out var cookieOrgToken) &&
+                                !string.IsNullOrEmpty(cookieOrgToken))
+                        {
+                            context.Token = cookieOrgToken;
+                        }
 
                         return Task.CompletedTask;
                     }

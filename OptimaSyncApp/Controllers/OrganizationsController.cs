@@ -65,6 +65,15 @@ namespace OptimaSyncApp.Controllers
             if (org is null || !org.IsActive)
                 return NotFound("Organization not found or inactive.");
             var orgToken = _tokenService.GenerateOrganizationToken(user, orgId, membership.Role);
+            Response.Cookies.Append("org_auth", orgToken.Token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.None,
+                Expires = orgToken.ExpiresAt,
+                Path = "/"
+            });
+
             return Ok(new
             {
                 orgToken.Token,
