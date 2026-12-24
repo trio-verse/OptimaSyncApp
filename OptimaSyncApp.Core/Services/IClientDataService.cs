@@ -14,5 +14,9 @@ namespace OptimaSyncApp.Core.Services
         Task<bool> DeleteClientAsync(Guid id, CancellationToken ct=default);
         Task<Client> GetClientByIdAsync(Guid id, CancellationToken ct=default); 
         Task<IEnumerable<Client>> GetClientsAsync(CancellationToken ct=default);
+
+        Task<StakeholderModel> CreateStakeholderAsync(StakeholderModel stakeholder, CancellationToken ct = default);
+        Task<StakeholderModel> UpdateStakeholderAsync(StakeholderModel stakeholder, CancellationToken ct = default);
+        Task<bool> DeleteStakeholderAsync(Guid id, CancellationToken ct = default);
     }
 }

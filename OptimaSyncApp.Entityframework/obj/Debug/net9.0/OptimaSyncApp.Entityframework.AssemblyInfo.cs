@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OptimaSyncApp.Entityframework")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2929b9d9f087c05754328e134ec7ce47db763684")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c4c19825847c4578aa2ea900203d929ccc661cfc")]
 [assembly: System.Reflection.AssemblyProductAttribute("OptimaSyncApp.Entityframework")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OptimaSyncApp.Entityframework")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

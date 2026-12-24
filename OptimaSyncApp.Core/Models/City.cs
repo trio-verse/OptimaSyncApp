@@ -8,10 +8,12 @@ namespace OptimaSyncApp.Core.Models
 {
     public class City:ITenantEntity
     {
-        public Guid Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid(); 
         public required string Name { get; set; }
         public string Color { get; set; } = string.Empty;
-        public Guid OrganizationId { get; set; }
+        public Guid OrganizationId { get; set; } = Guid.NewGuid();
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
         public void MergWith(City newCity)
         {
             Name = newCity.Name;

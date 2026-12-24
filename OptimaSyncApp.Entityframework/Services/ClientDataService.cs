@@ -22,11 +22,27 @@ namespace OptimaSyncApp.Entityframework.Services
             return created.Entity;
         }
 
+        public async Task<StakeholderModel> CreateStakeholderAsync(StakeholderModel stakeholder, CancellationToken ct = default)
+        {
+            EntityEntry<StakeholderModel> created = await _dbContext.Set<StakeholderModel>().AddAsync(stakeholder, ct);
+            await _dbContext.SaveChangesAsync(ct);
+            return created.Entity;
+        }
+
         public async Task<bool> DeleteClientAsync(Guid id, CancellationToken ct=default)
         {
             Client? client = await _dbContext.Set<Client>().FirstOrDefaultAsync(x => x.Id == id);
             if (client == null) return false;
             _dbContext.Set<Client>().Remove(client);
+            await _dbContext.SaveChangesAsync(ct);
+            return true;
+        }
+
+        public async Task<bool> DeleteStakeholderAsync(Guid id, CancellationToken ct = default)
+        {
+            StakeholderModel? stakeholder = await _dbContext.Set<StakeholderModel>().FirstOrDefaultAsync(x => x.Id == id);
+            if (stakeholder == null) return false;
+            _dbContext.Set<StakeholderModel>().Remove(stakeholder);
             await _dbContext.SaveChangesAsync(ct);
             return true;
         }
@@ -52,6 +68,17 @@ namespace OptimaSyncApp.Entityframework.Services
             _dbContext.Set<Client>().Update(existedClient);
             await _dbContext.SaveChangesAsync();
             return existedClient;
+        }
+
+        public async Task<StakeholderModel> UpdateStakeholderAsync(StakeholderModel stakeholder, CancellationToken ct = default)
+        {
+            StakeholderModel? existedStakeholder = await _dbContext.Set<StakeholderModel>().FirstOrDefaultAsync(x => x.Id == stakeholder.Id);
+            if (existedStakeholder == null) throw new NotFoundException("Client is not found");
+
+            existedStakeholder.MergWith(stakeholder);
+            _dbContext.Set<StakeholderModel>().Update(existedStakeholder);
+            await _dbContext.SaveChangesAsync();
+            return existedStakeholder;
         }
     }
 }

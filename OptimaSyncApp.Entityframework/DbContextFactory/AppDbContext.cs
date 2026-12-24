@@ -26,6 +26,7 @@ namespace OptimaSyncApp.Entityframework.DbContextFactory
         public DbSet<Client> Clients => Set<Client>();
         public DbSet<ConnectionModel> Connections => Set<ConnectionModel>();
         public DbSet<ProductModel> Products => Set<ProductModel>();
+        public DbSet<StakeholderModel> Stakeholders => Set<StakeholderModel>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
